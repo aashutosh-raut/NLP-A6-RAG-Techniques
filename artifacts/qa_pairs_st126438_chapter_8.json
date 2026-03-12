@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is the standard architecture for building large language models introduced in Chapter 8?",
+    "ground_truth_answer": "The transformer."
+  },
+  {
+    "question": "What type of language modeling does this chapter focus on?",
+    "ground_truth_answer": "Left-to-right (causal or autoregressive) language modeling."
+  },
+  {
+    "question": "What is the purpose of the multi-head attention layer in transformers?",
+    "ground_truth_answer": "To build contextual representations of a token’s meaning by attending to and integrating information from surrounding tokens."
+  },
+  {
+    "question": "What does the embedding matrix E do in the transformer architecture?",
+    "ground_truth_answer": "It maps a token id to a vector embedding representing that token."
+  },
+  {
+    "question": "How is the position of a token in the input string encoded in transformers?",
+    "ground_truth_answer": "By adding a special mechanism to the embedding."
+  },
+  {
+    "question": "What is the output of the final transformer block passed through before generating a distribution over possible next tokens?",
+    "ground_truth_answer": "It is passed through a linear unembedding matrix U and then a softmax."
+  },
+  {
+    "question": "What is the role of the softmax in the transformer architecture?",
+    "ground_truth_answer": "To generate a distribution over possible next tokens."
+  },
+  {
+    "question": "What is the significance of the residual stream in the transformer architecture?",
+    "ground_truth_answer": "It allows the input embedding to be directly passed up to the output while being enriched by processing modules."
+  },
+  {
+    "question": "What does attention allow the transformer to do with respect to token representations?",
+    "ground_truth_answer": "It allows the transformer to weigh and combine the representations from appropriate other tokens in the context."
+  },
+  {
+    "question": "What is the difference between static embeddings and contextual embeddings?",
+    "ground_truth_answer": "Static embeddings have the same vector representation irrespective of context, while contextual embeddings build richer representations by integrating information from surrounding tokens."
+  },
+  {
+    "question": "What is the output shape of the multi-head attention layer?",
+    "ground_truth_answer": "The output shape is [1× d] at each input i."
+  },
+  {
+    "question": "What are the three roles that each input embedding plays during the attention process?",
+    "ground_truth_answer": "Query, key, and value."
+  },
+  {
+    "question": "What is the purpose of the scaling factor in the attention computation?",
+    "ground_truth_answer": "To avoid numerical issues and loss of gradients during training."
+  },
+  {
+    "question": "What does the term 'multi-head attention' refer to?",
+    "ground_truth_answer": "The use of multiple attention heads that can model different aspects of the relationships among inputs."
+  },
+  {
+    "question": "What is the function of the feedforward layer in a transformer block?",
+    "ground_truth_answer": "It processes the output from the self-attention layer."
+  },
+  {
+    "question": "What is the significance of layer normalization in transformers?",
+    "ground_truth_answer": "It helps stabilize and accelerate the training of the model."
+  },
+  {
+    "question": "How does the transformer architecture handle the input tokens?",
+    "ground_truth_answer": "It processes them through a set of stacked transformer blocks."
+  },
+  {
+    "question": "What is the output of the attention head in the transformer?",
+    "ground_truth_answer": "A weighted sum of the value vectors based on the similarity of the query and key vectors."
+  },
+  {
+    "question": "What is the dimensionality of the query and key vectors in the original transformer work?",
+    "ground_truth_answer": "64."
+  },
+  {
+    "question": "What does the term 'residual connections' refer to in a transformer block?",
+    "ground_truth_answer": "Connections that allow the input to be added to the output of the processing layers."
+  }
+]

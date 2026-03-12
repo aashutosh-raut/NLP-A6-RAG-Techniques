@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What is the standard architecture for building large language models introduced in Chapter 8?",
+    "ground_truth_answer": "The transformer.",
+    "naive_rag_answer": "The standard architecture for building large language models introduced in Chapter 8 is the transformer.",
+    "contextual_retrieval_answer": "The standard architecture for building large language models introduced in Chapter 8 is the transformer architecture. This architecture has significantly changed the field of speech and language processing and is used for left-to-right language modeling."
+  },
+  {
+    "question": "What type of language modeling does this chapter focus on?",
+    "ground_truth_answer": "Left-to-right (causal or autoregressive) language modeling.",
+    "naive_rag_answer": "Chapter 8 focuses on transformer-based language modeling, specifically on left-to-right (causal or autoregressive) language modeling.",
+    "contextual_retrieval_answer": "Chapter 8 focuses on left-to-right (causal or autoregressive) language modeling using the transformer architecture."
+  },
+  {
+    "question": "What is the purpose of the multi-head attention layer in transformers?",
+    "ground_truth_answer": "To build contextual representations of a token’s meaning by attending to and integrating information from surrounding tokens.",
+    "naive_rag_answer": "The purpose of the multi-head attention layer in transformers is to allow the model to attend to different aspects of the input context simultaneously. Each attention head can specialize in representing different linguistic relationships or patterns among the context elements and the current token. This is achieved by having separate sets of query, key, and value matrices for each head, enabling the model to build contextual representations of a token's meaning by integrating information from surrounding tokens. The outputs from all heads are concatenated and projected to produce a final output that captures diverse relationships among the inputs.",
+    "contextual_retrieval_answer": "The purpose of the multi-head attention layer in transformers is to allow multiple attention heads to specialize in representing different linguistic relationships and patterns in the context of language modeling. Each head can attend to the context for different purposes, modeling various aspects of the relationships among inputs. This mechanism helps build contextual representations of a token's meaning by integrating information from surrounding tokens, thereby enhancing the model's ability to learn how tokens relate to each other over large spans."
+  },
+  {
+    "question": "What does the embedding matrix E do in the transformer architecture?",
+    "ground_truth_answer": "It maps a token id to a vector embedding representing that token.",
+    "naive_rag_answer": "In the transformer architecture, the embedding matrix E is a linear layer that maps a token ID to a vector embedding representing that token. Each token in the vocabulary has an initial embedding representation in E, which is used to convert a one-hot vector over the vocabulary into an embedding. Additionally, the transpose of the embedding matrix, referred to as the unembedding layer, is used to map back from an embedding to a vector over the vocabulary during the language model head. The embedding matrix is optimized during the learning process to effectively perform both mappings.",
+    "contextual_retrieval_answer": "In the transformer architecture, the embedding matrix \\( E \\) is used to map from a one-hot vector over the vocabulary to an embedding vector. Specifically, it has a shape of \\([|V| \\times d]\\) and is utilized at the input stage to create initial representations for input tokens. The transpose of this embedding matrix, denoted as \\( E^T \\), serves as the unembedding layer, mapping back from the embedding to a vector over the vocabulary. During the learning process, \\( E \\) is optimized to effectively perform both mappings."
+  },
+  {
+    "question": "How is the position of a token in the input string encoded in transformers?",
+    "ground_truth_answer": "By adding a special mechanism to the embedding.",
+    "naive_rag_answer": "In transformers, the position of a token in the input string is encoded by adding a positional embedding to the token's word embedding. This combined embedding represents both the word and its position, and is then processed through transformer blocks. The positional embeddings are learned during training and are stored in a matrix, which is added to the word embeddings to produce a new embedding of the same dimensionality.",
+    "contextual_retrieval_answer": "In transformers, the position of a token in the input string is encoded by adding positional embeddings to the token embeddings. Each token's embedding is combined with a corresponding positional embedding, resulting in a new embedding that captures both the meaning of the token and its position in the sequence. This combined embedding is then used for further processing in the transformer architecture. The positional embeddings are learned during training and stored in a matrix, allowing the model to represent the position of each token effectively."
+  },
+  {
+    "question": "What is the output of the final transformer block passed through before generating a distribution over possible next tokens?",
+    "ground_truth_answer": "It is passed through a linear unembedding matrix U and then a softmax.",
+    "naive_rag_answer": "The output of the final transformer block is passed through a linear unembedding matrix and then a softmax over the vocabulary to generate a distribution over possible next tokens. These components are sometimes referred to as the language modeling head.",
+    "contextual_retrieval_answer": "The output of the final transformer block, before generating a distribution over possible next tokens, is passed through a linear unembedding matrix and then a softmax over the vocabulary. This process is part of what is referred to as the language modeling head."
+  },
+  {
+    "question": "What is the role of the softmax in the transformer architecture?",
+    "ground_truth_answer": "To generate a distribution over possible next tokens.",
+    "naive_rag_answer": "The softmax in the transformer architecture is used after the final transformer block, where it is applied to the output embedding that has been passed through a linear unembedding matrix. This process generates a distribution over possible next tokens, effectively serving as the language modeling head of the transformer.",
+    "contextual_retrieval_answer": "The role of the softmax in the transformer architecture is to convert the logits produced by the unembedding layer into a probability distribution over the vocabulary. After processing through the final transformer block, the output embedding is passed through a linear unembedding matrix, and then the softmax function is applied to generate this distribution, which is essential for predicting the next tokens in language modeling."
+  },
+  {
+    "question": "What is the significance of the residual stream in the transformer architecture?",
+    "ground_truth_answer": "It allows the input embedding to be directly passed up to the output while being enriched by processing modules.",
+    "naive_rag_answer": "The significance of the residual stream in the transformer architecture lies in its role in processing individual tokens through the transformer block. It starts with the original input vector and allows various components, such as the attention layer and feedforward layer, to read from and add their outputs back into the stream. This mechanism enables the model to progressively build upon the initial embedding, integrating information from previous layers and blocks. The residual stream also facilitates the model's ability to represent contextual information, as it can move information from one token position to another, enhancing the representation of each token's meaning.",
+    "contextual_retrieval_answer": "The significance of the residual stream in the transformer architecture lies in its role in processing individual tokens through the transformer block. It starts with the original input vector and allows various components to read from and add their outputs back into the stream. This stream represents the current token at earlier transformer blocks and transitions to representing the following token at higher blocks, ultimately aiding in the prediction of the next token. The residual stream integrates information from all previous layers, enhancing the representation of tokens and facilitating the flow of information throughout the architecture."
+  },
+  {
+    "question": "What does attention allow the transformer to do with respect to token representations?",
+    "ground_truth_answer": "It allows the transformer to weigh and combine the representations from appropriate other tokens in the context.",
+    "naive_rag_answer": "Attention allows the transformer to build contextual representations of a token's meaning by selectively attending to and integrating information from surrounding tokens. This mechanism helps the model learn how tokens relate to each other over large spans, resulting in richer contextualized representations at each layer. Specifically, attention weighs and combines the representations from appropriate other tokens in the context to build the representation for tokens in the next layer.",
+    "contextual_retrieval_answer": "Attention allows the transformer to compute a contextual representation for a token by selectively attending to and integrating information from prior tokens. This means that tokens with high attention weights, such as 'chicken' and 'road', significantly influence the representation of the current token, enhancing its contextual understanding. The attention mechanism effectively mixes information from neighboring token streams into the current token's embedding stream, allowing for a richer representation that incorporates relevant context."
+  },
+  {
+    "question": "What is the difference between static embeddings and contextual embeddings?",
+    "ground_truth_answer": "Static embeddings have the same vector representation irrespective of context, while contextual embeddings build richer representations by integrating information from surrounding tokens.",
+    "naive_rag_answer": "The retrieved context does not provide a clear distinction between static embeddings and contextual embeddings. It discusses token embeddings and positional embeddings but does not explicitly define or compare static and contextual embeddings. Therefore, the context is insufficient to answer the question.",
+    "contextual_retrieval_answer": "Static embeddings, like those used in word2vec, provide a fixed vector representation for a word that does not change regardless of context. For example, the word \"chicken\" is always represented by the same vector. In contrast, contextual embeddings are generated by transformers, which integrate information from surrounding tokens to create dynamic representations that can change based on context. This process involves the attention mechanism, allowing for richer and more nuanced representations of words as they are influenced by neighboring tokens."
+  },
+  {
+    "question": "What is the output shape of the multi-head attention layer?",
+    "ground_truth_answer": "The output shape is [1× d] at each input i.",
+    "naive_rag_answer": "The output shape of the multi-head attention layer is [1 × d] at each input i, after concatenating the outputs of A heads, which are of shape [1 × dv], and applying a linear projection.",
+    "contextual_retrieval_answer": "The output shape of the multi-head attention layer is [N × d], where N is the number of tokens and d is the dimensionality of the output after the final linear projection. Each of the A heads produces an output of shape [N × dv], which are concatenated to form a single output of shape [N × Adv] before being projected to the final shape."
+  },
+  {
+    "question": "What are the three roles that each input embedding plays during the attention process?",
+    "ground_truth_answer": "Query, key, and value.",
+    "naive_rag_answer": "The three roles that each input embedding plays during the attention process are:\n\n1. As the current element being compared to the preceding inputs (referred to as a query).\n2. As a preceding input that is being compared to the current element to determine a similarity weight (referred to as a key).\n3. The context does not provide information about the third role.",
+    "contextual_retrieval_answer": "The three roles that each input embedding plays during the attention process are:\n\n1. As a query: the current element being compared to the preceding inputs.\n2. As a key: a preceding input that is being compared to the current element to determine a similarity weight.\n3. As a value: the context vector that is used to compute the output based on the attention weights. \n\n(Note: The third role as a value is implied but not explicitly stated in the retrieved context.)"
+  },
+  {
+    "question": "What is the purpose of the scaling factor in the attention computation?",
+    "ground_truth_answer": "To avoid numerical issues and loss of gradients during training.",
+    "naive_rag_answer": "The context is insufficient to provide a specific answer regarding the purpose of the scaling factor in the attention computation.",
+    "contextual_retrieval_answer": "The context is insufficient to provide a specific answer regarding the purpose of the scaling factor in the attention computation."
+  },
+  {
+    "question": "What does the term 'multi-head attention' refer to?",
+    "ground_truth_answer": "The use of multiple attention heads that can model different aspects of the relationships among inputs.",
+    "naive_rag_answer": "The term 'multi-head attention' refers to a mechanism in transformers that uses multiple attention heads, each potentially attending to the context for different purposes. Each head is specialized to represent different linguistic relationships or patterns among the inputs. In multi-head attention, each head has its own set of query, key, and value matrices, allowing it to model various aspects of the relationships among inputs. The outputs of all heads are concatenated and projected to produce a final output.",
+    "contextual_retrieval_answer": "The term 'multi-head attention' refers to a mechanism in transformers where multiple attention heads operate in parallel, each specializing in representing different linguistic relationships and patterns. Each head has its own set of query, key, and value matrices, allowing it to model various aspects of the relationships among inputs. This approach helps in building contextual representations of tokens by integrating information from surrounding tokens, enhancing the model's ability to understand how tokens relate to each other over large spans."
+  },
+  {
+    "question": "What is the function of the feedforward layer in a transformer block?",
+    "ground_truth_answer": "It processes the output from the self-attention layer.",
+    "naive_rag_answer": "The function of the feedforward layer in a transformer block is to take an input vector and map it to an output by adding in vectors from prior tokens, weighted by their relevance for processing the current word. It is one of the components in the transformer block, which also includes a multi-head attention layer and layer normalizations.",
+    "contextual_retrieval_answer": "The feedforward layer in a transformer block is a fully-connected 2-layer network, which consists of one hidden layer and two weight matrices. It processes the input by transforming it through these layers and adds its output back into the residual stream. This layer is part of the overall architecture that includes attention layers and normalization processes, contributing to the transformation of the initial token embedding."
+  },
+  {
+    "question": "What is the significance of layer normalization in transformers?",
+    "ground_truth_answer": "It helps stabilize and accelerate the training of the model.",
+    "naive_rag_answer": "Layer normalization is significant in transformers as it improves training performance in deep neural networks by keeping the values of a hidden layer within a range that facilitates gradient-based training. It normalizes the embedding vector of a single token by calculating the mean and standard deviation over the elements of that vector, ensuring that the output remains of the same dimensionality. This process helps maintain stability during training and enhances the overall performance of the model.",
+    "contextual_retrieval_answer": "Layer normalization is significant in transformers as it improves training performance by normalizing the embedding vector of a single token within the architecture. It helps keep the values of a hidden layer within a range that facilitates gradient-based training. The process involves calculating the mean and standard deviation of the vector elements, normalizing the vector to have zero mean and unit standard deviation, and introducing learnable parameters for gain and offset. This normalization is applied at two stages in the transformer block to enhance the overall training effectiveness."
+  },
+  {
+    "question": "How does the transformer architecture handle the input tokens?",
+    "ground_truth_answer": "It processes them through a set of stacked transformer blocks.",
+    "naive_rag_answer": "The transformer architecture handles input tokens by first converting each token into an embedding using an embedding matrix. Each token in the vocabulary has an initial embedding representation. The input to the transformer is then computed by adding this embedding to a positional encoding that represents the sequential position of the token in the context window. The multi-head attention layer processes these embeddings, incorporating information from neighboring token streams and prior tokens to generate output distributions over the next tokens.",
+    "contextual_retrieval_answer": "The transformer architecture handles input tokens by first converting each token into an embedding using an embedding matrix. Each token is represented as a vector embedding, which is then combined with a positional embedding to capture both the meaning of the token and its position in the sequence. These combined embeddings are processed through multiple transformer blocks, utilizing mechanisms like multi-head attention to generate a distribution over possible next tokens in an autoregressive manner. As the embeddings pass through the layers, they incorporate context and evolve in representation."
+  },
+  {
+    "question": "What is the output of the attention head in the transformer?",
+    "ground_truth_answer": "A weighted sum of the value vectors based on the similarity of the query and key vectors.",
+    "naive_rag_answer": "The output of each of the A attention heads in a transformer is of shape [1× dv]. The outputs from all A heads are concatenated to produce a single output with dimensionality [1× Adv]. This is then reshaped using a linear projection to result in the multi-head attention vector with the correct output shape [1× d] at each input.",
+    "contextual_retrieval_answer": "The output of the attention head in the transformer is of shape [1×dv]. When there are A heads, the outputs are concatenated to produce a single output with dimensionality [1×Adv]. This output is then projected into a different space using the WO matrix, resulting in a final output shape of [1×d] at each input position."
+  },
+  {
+    "question": "What is the dimensionality of the query and key vectors in the original transformer work?",
+    "ground_truth_answer": "64.",
+    "naive_rag_answer": "In the original transformer work (Vaswani et al., 2017), the dimensionality of the query and key vectors is denoted as \\( d_k \\), which is 64.",
+    "contextual_retrieval_answer": "The dimensionality of the query and key vectors in the original transformer work is dk, which is 64."
+  },
+  {
+    "question": "What does the term 'residual connections' refer to in a transformer block?",
+    "ground_truth_answer": "Connections that allow the input to be added to the output of the processing layers.",
+    "naive_rag_answer": "The term 'residual connections' in a transformer block refers to the mechanism where the output of various components, such as the attention layer and feedforward layer, is added back into the residual stream. This stream starts with the original input vector and allows for the progressive addition of information as the token is processed through the transformer block. The initial input vector is passed through a layer norm and attention layer, and the result is summed with the original input vector, facilitating the flow of information through the network.",
+    "contextual_retrieval_answer": "The term 'residual connections' in a transformer block refers to the mechanism where the output of various components within the block is added back into the residual stream, which processes individual tokens. This stream starts with the original input vector and allows for the integration of information as it flows through the transformer architecture."
+  }
+]

@@ -1,0 +1,10 @@
+sentence-transformers
+torch
+numpy
+pandas
+streamlit
+openai
+evaluate
+pypdf
+beautifulsoup4
+tqdm
